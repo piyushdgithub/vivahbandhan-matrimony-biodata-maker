@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VivahBandhan — Pro Matrimony & 20,000+ Biodata Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              600: '#d91e36',
+              700: '#b91c2c',
+              800: '#8a1222',
+              900: '#5c0915',
+            },
+            royalGold: {
+              300: '#fcd34d',
+              400: '#f5b041',
+              500: '#d4af37',
+              600: '#b8860b',
+              700: '#8b6508',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans Devanagari', 'serif'],
+            royal: ['Cinzel Decorative', 'serif'],
+            classic: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbars & print media styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #fff5f5; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 999px; }
+
+    /* Decorative subtle mandala SVG pattern */
+    .bg-mandala-pattern {
+      background-image: radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(185, 28, 44, 0.07) 0%, transparent 45%);
+    }
+
+    /* Print optimization: only print the live biodata card cleanly */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-biodata-area, #printable-biodata-area * { visibility: visible !important; }
+      #printable-biodata-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Smooth animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans bg-mandala-pattern min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert() ever used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-crimson-900 via-crimson-800 to-crimson-900 text-white shadow-lg border-b-2 border-royalGold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royalGold-400 to-royalGold-600 flex items-center justify-center text-crimson-900 shadow-md border border-white/40">
+          <i class="fa-solid fa-rings-wedding text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-royal text-lg sm:text-xl tracking-wide text-royalGold-300 font-bold">VivahBandhan</h1>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider bg-royalGold-500/20 text-royalGold-300 border border-royalGold-400/40 px-2 py-0.5 rounded-full font-semibold">
+              Shaadi Studio Pro
+            </span>
+          </div>
+          <p class="text-[11px] text-rose-100/80" data-i18n="tagline">20,000+ Royal Biodata Themes & AI Matchmaking</p>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center bg-crimson-950/60 p-1 rounded-xl border border-royalGold-500/30 order-3 sm:order-2 w-full sm:w-auto justify-around sm:justify-start">
+        <button onclick="switchMainTab('builder')" id="nav-builder" class="nav-tab active-tab flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-royalGold-500 to-royalGold-600 text-crimson-950 shadow">
+          <i class="fa-solid fa-file-signature"></i>
+          <span data-i18n="tabBuilder">Biodata Builder</span>
+        </button>
+        <button onclick="switchMainTab('themes')" id="nav-themes" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-rose-100 hover:text-white transition-all">
+          <i class="fa-solid fa-palette"></i>
+          <span data-i18n="tabThemes">20,000+ Themes</span>
+        </button>
+        <button onclick="switchMainTab('matches')" id="nav-matches" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-rose-100 hover:text-white transition-all relative">
+          <i class="fa-solid fa-heart-circle-check"></i>
+          <span data-i18n="tabMatches">Match Finder</span>
+          <span id="match-badge" class="ml-1 bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">12</span>
+        </button>
+      </nav>
+
+      <!-- Language Toggle & Quick Actions -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-royalGold-400/40 text-xs font-semibold text-royalGold-300 transition cursor-pointer" title="Switch Language / भाषा बदलें">
+          <i class="fa-solid fa-language text-sm"></i>
+          <span id="lang-label">हिंदी / EN</span>
+        </button>
+        <button onclick="fillSampleData()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span data-i18n="demoFill">Auto-Fill Demo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: BIODATA BUILDER & LIVE ROYAL PREVIEW              -->
+    <!-- ========================================================= -->
+    <section id="view-builder" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left Column: Multi-Step Form (7 cols on lg) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-stone-200/90 overflow-hidden">
+        <!-- Form Header & Completion Meter -->
+        <div class="bg-gradient-to-r from-rose-50 via-amber-50/70 to-rose-50 px-5 py-4 border-b border-stone-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg font-bold text-crimson-900 flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib text-royalGold-600"></i>
+                <span data-i18n="formTitle">Create Professional Marriage Biodata</span>
+              </h2>
+              <p class="text-xs text-stone-500" data-i18n="formSubtitle">Fill details below — your royal card & compatible matches update automatically.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="fillSampleData()" class="md:hidden text-xs bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-medium">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Demo
+              </button>
+              <div class="text-right">
+                <span class="text-xs font-bold text-crimson-700" id="completion-text">85% Ready</span>
+                <div class="w-24 h-2 bg-stone-200 rounded-full overflow-hidden mt-1">
+                  <div id="completion-bar" class="h-full bg-gradient-to-r from-crimson-600 to-royalGold-500 transition-all duration-300" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Pills -->
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <button onclick="goToStep(1)" id="step-btn-1" class="step-pill active-step flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-crimson-800 text-white shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-user"></i>
+              <span class="truncate" data-i18n="step1">Personal</span>
+            </button>
+            <button onclick="goToStep(2)" id="step-btn-2" class="step-pill flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-white text-stone-600 border border-stone-200 hover:bg-rose-50 transition cursor-pointer">
+              <i class="fa-solid fa-people-roof"></i>
+              <span class="truncate" data-i18n="step2">Family</span>
+            </button>
+            <button onclick="goToStep(3)" id="step-btn-3" class="step-pill flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-white text-stone-600 border border-stone-200 hover:bg-rose-50 transition cursor-pointer">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span class="truncate" data-i18n="step3">Career</span>
+            </button>
+            <button onclick="goToStep(4)" id="step-btn-4" class="step-pill flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-white text-stone-600 border border-stone-200 hover:bg-rose-50 transition cursor-pointer">
+              <i class="fa-solid fa-star-and-crescent"></i>
+              <span class="truncate" data-i18n="step4">Horoscope</span>
+            </button>
+            <button onclick="goToStep(5)" id="step-btn-5" class="step-pill flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold bg-white text-stone-600 border border-stone-200 hover:bg-rose-50 transition cursor-pointer">
+              <i class="fa-solid fa-heart"></i>
+              <span class="truncate" data-i18n="step5">Partner</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Body -->
+        <div class="p-5 sm:p-6">
+          
+          <!-- STEP 1: PERSONAL DETAILS -->
+          <div id="form-step-1" class="step-panel space-y-4 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <h3 class="font-bold text-crimson-800 text-base" data-i18n="personalHeading">1. Personal & Basic Details</h3>
+              <span class="text-xs text-stone-400">Step 1 of 5</span>
+            </div>
+
+            <!-- Profile Photo Upload / Avatar Selector -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-stone-50 p-3.5 rounded-xl border border-stone-200">
+              <div class="relative">
+                <img id="form-avatar-preview" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80" alt="Profile" class="w-20 h-20 rounded-full object-cover border-2 border-royalGold-500 shadow" onerror="this.src='https://placehold.co/200x200/8a1222/f5b041?text=Photo'" />
+                <label for="photo-upload" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-crimson-700 text-white flex items-center justify-center text-xs cursor-pointer shadow hover:bg-crimson-800" title="Upload Photo">
+                  <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+              </div>
+              <div class="flex-1 text-center sm:text-left">
+                <p class="text-xs font-semibold text-stone-700 mb-1" data-i18n="photoLabel">Profile Photo (Appears on Biodata Card)</p>
+                <p class="text-[11px] text-stone-500 mb-2">Upload a clear portrait or pick a preset avatar below:</p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                  <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80', 'Female')" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-100 text-crimson-800 font-medium hover:bg-rose-200 cursor-pointer">Bride Preset 1</button>
+                  <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80', 'Female')" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-100 text-crimson-800 font-medium hover:bg-rose-200 cursor-pointer">Bride Preset 2</button>
+                  <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&q=80', 'Male')" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-medium hover:bg-amber-200 cursor-pointer">Groom Preset 1</button>
+                  <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80', 'Male')" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-medium hover:bg-amber-200 cursor-pointer">Groom Preset 2</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblFullName">Full Name *</label>
+                <input type="text" id="inp-name" oninput="updateBiodata()" value="Ananya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-crimson-600 focus:border-crimson-600 text-sm" placeholder="e.g. Aarav Verma / Ananya Sharma" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblGender">Gender / Looking For *</label>
+                <select id="inp-gender" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-crimson-600 text-sm bg-white">
+                  <option value="Female" selected>Female (Bride)</option>
+                  <option value="Male">Male (Groom)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblDob">Date of Birth *</label>
+                <input type="date" id="inp-dob" oninput="updateBiodata()" value="1997-08-14" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-crimson-600 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblHeight">Height & Complexion</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="inp-height" onchange="updateBiodata()" class="w-full px-2.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="5' 2&quot;">5' 2"</option>
+                    <option value="5' 4&quot;" selected>5' 4"</option>
+                    <option value="5' 6&quot;">5' 6"</option>
+                    <option value="5' 8&quot;">5' 8"</option>
+                    <option value="5' 10&quot;">5' 10"</option>
+                    <option value="6' 0&quot;">6' 0"</option>
+                  </select>
+                  <select id="inp-complexion" onchange="updateBiodata()" class="w-full px-2.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="Fair" selected>Fair</option>
+                    <option value="Wheatish">Wheatish</option>
+                    <option value="Dusky">Dusky</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblReligion">Religion & Mother Tongue</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="inp-religion" onchange="updateBiodata()" class="w-full px-2.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="Hindu" selected>Hindu</option>
+                    <option value="Sikh">Sikh</option>
+                    <option value="Jain">Jain</option>
+                    <option value="Muslim">Muslim</option>
+                    <option value="Christian">Christian</option>
+                  </select>
+                  <input type="text" id="inp-tongue" oninput="updateBiodata()" value="Hindi" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" placeholder="Mother Tongue" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblCaste">Community / Caste & Gotra</label>
+                <input type="text" id="inp-caste" oninput="updateBiodata()" value="Brahmin (Kanyakubj) • Bharadwaj" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" placeholder="e.g. Kayastha, Rajput, Agrawal..." />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblMarital">Marital Status</label>
+                <select id="inp-marital" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                  <option value="Never Married" selected>Never Married</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblCity">Current City & State</label>
+                <input type="text" id="inp-city" oninput="updateBiodata()" value="Bengaluru, Karnataka (Hometown: Patna)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" placeholder="City, State" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblAbout">About Me (Short Bio)</label>
+              <textarea id="inp-about" oninput="updateBiodata()" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" placeholder="Write a warm introduction...">Warm-hearted, family-oriented software architect who loves classical music, weekend treks, and balancing modern ambitions with traditional Indian values.</textarea>
+            </div>
+          </div>
+
+          <!-- STEP 2: FAMILY BACKGROUND -->
+          <div id="form-step-2" class="step-panel hidden space-y-4 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <h3 class="font-bold text-crimson-800 text-base" data-i18n="familyHeading">2. Family Background & Roots</h3>
+              <span class="text-xs text-stone-400">Step 2 of 5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Father's Name</label>
+                <input type="text" id="inp-father" oninput="updateBiodata()" value="Shri Rajendra Prasad Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Father's Occupation</label>
+                <input type="text" id="inp-father-occ" oninput="updateBiodata()" value="Retd. Chief Engineer (State Govt.)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Mother's Name</label>
+                <input type="text" id="inp-mother" oninput="updateBiodata()" value="Smt. Sunita Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Mother's Occupation</label>
+                <input type="text" id="inp-mother-occ" oninput="updateBiodata()" value="Senior School Principal" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Brothers</label>
+                <input type="text" id="inp-brothers" oninput="updateBiodata()" value="1 Elder Brother (Married, IIT Delhi, VP at FinTech)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Sisters</label>
+                <input type="text" id="inp-sisters" oninput="updateBiodata()" value="1 Younger Sister (Unmarried, Pursuing MBBS)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Family Type & Values</label>
+                <select id="inp-family-type" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                  <option value="Nuclear • Moderate & Cultured" selected>Nuclear • Moderate & Cultured</option>
+                  <option value="Joint Family • Traditional">Joint Family • Traditional</option>
+                  <option value="Nuclear • Liberal">Nuclear • Liberal</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Contact Number / Email (For Match)</label>
+                <input type="text" id="inp-contact" oninput="updateBiodata()" value="+91 98765 43210 • sharma.family@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: EDUCATION & CAREER -->
+          <div id="form-step-3" class="step-panel hidden space-y-4 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <h3 class="font-bold text-crimson-800 text-base" data-i18n="careerHeading">3. Education & Professional Career</h3>
+              <span class="text-xs text-stone-400">Step 3 of 5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Highest Qualification</label>
+                <input type="text" id="inp-edu" oninput="updateBiodata()" value="B.Tech (Computer Science) — NIT Trichy" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Post Graduation / Additional</label>
+                <input type="text" id="inp-pg" oninput="updateBiodata()" value="Executive Product Management (ISB)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Occupation / Designation</label>
+                <input type="text" id="inp-profession" oninput="updateBiodata()" value="Senior Product Manager" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Organization / Company</label>
+                <input type="text" id="inp-company" oninput="updateBiodata()" value="Google India, Bengaluru" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Annual Income Package</label>
+                <select id="inp-income" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                  <option value="₹10 - 15 LPA">₹10 - 15 LPA</option>
+                  <option value="₹15 - 25 LPA">₹15 - 25 LPA</option>
+                  <option value="₹25 - 40 LPA" selected>₹25 - 40 LPA</option>
+                  <option value="₹40 - 75 LPA">₹40 - 75 LPA</option>
+                  <option value="₹75 LPA+ / NRI">₹75 LPA+ / NRI</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Work Location / Settled In</label>
+                <input type="text" id="inp-workloc" oninput="updateBiodata()" value="Bengaluru (Open to Relocation)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: HOROSCOPE & LIFESTYLE -->
+          <div id="form-step-4" class="step-panel hidden space-y-4 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <h3 class="font-bold text-crimson-800 text-base" data-i18n="horoscopeHeading">4. Kundli, Horoscope & Lifestyle</h3>
+              <span class="text-xs text-stone-400">Step 4 of 5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Time of Birth</label>
+                <input type="text" id="inp-tob" oninput="updateBiodata()" value="06:45 AM" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Place of Birth</label>
+                <input type="text" id="inp-pob" oninput="updateBiodata()" value="Patna, Bihar" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Rashi (Moon Sign) & Nakshatra</label>
+                <input type="text" id="inp-rashi" oninput="updateBiodata()" value="Dhanu (Sagittarius) • Moola" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Manglik Status</label>
+                <select id="inp-manglik" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                  <option value="Non-Manglik" selected>Non-Manglik</option>
+                  <option value="Anshik Manglik">Anshik Manglik</option>
+                  <option value="Manglik">Manglik</option>
+                  <option value="Don't Believe">Don't Believe</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Diet & Habits</label>
+                <select id="inp-diet" onchange="updateBiodata()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                  <option value="Pure Vegetarian • Non-Smoker" selected>Pure Vegetarian • Non-Smoker</option>
+                  <option value="Eggetarian • Non-Smoker">Eggetarian • Non-Smoker</option>
+                  <option value="Non-Vegetarian • Occasional Drink">Non-Vegetarian • Occasional Drink</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Hobbies & Interests</label>
+                <input type="text" id="inp-hobbies" oninput="updateBiodata()" value="Classical Vocal, Reading, Travel, Yoga" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: PARTNER PREFERENCES -->
+          <div id="form-step-5" class="step-panel hidden space-y-4 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <h3 class="font-bold text-crimson-800 text-base" data-i18n="partnerHeading">5. Ideal Partner Preferences (Powers Match Finder)</h3>
+              <span class="text-xs text-stone-400">Step 5 of 5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Preferred Age Range</label>
+                <input type="text" id="inp-pref-age" oninput="updateBiodata()" value="27 - 32 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Preferred Height</label>
+                <input type="text" id="inp-pref-height" oninput="updateBiodata()" value="5' 8&quot; to 6' 2&quot;" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Preferred Education & Profession</label>
+                <input type="text" id="inp-pref-edu" oninput="updateBiodata()" value="B.Tech / MBA / Doctor / Civil Services" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Preferred Location</label>
+                <input type="text" id="inp-pref-loc" oninput="updateBiodata()" value="Bengaluru, Mumbai, Delhi NCR, Hyderabad, Abroad" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Partner Expectations</label>
+              <textarea id="inp-pref-desc" oninput="updateBiodata()" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">Looking for an educated, grounded, and progressive life partner with strong family values and mutual respect.</textarea>
+            </div>
+          </div>
+
+          <!-- Form Step Navigation Footer -->
+          <div class="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between gap-3">
+            <button type="button" id="btn-prev-step" onclick="changeStep(-1)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold hover:bg-stone-100 transition disabled:opacity-40 cursor-pointer" disabled>
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> <span data-i18n="prevBtn">Previous</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-next-step" onclick="changeStep(1)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-crimson-700 to-crimson-800 hover:from-crimson-800 hover:to-crimson-900 text-white text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer">
+                <span data-i18n="nextBtn">Save & Next</span> <i class="fa-solid fa-arrow-right ml-1.5"></i>
+              </button>
+              <button type="button" id="btn-find-matches-cta" onclick="switchMainTab('matches')" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer">
+                <i class="fa-solid fa-heart-circle-check mr-1.5"></i> <span data-i18n="findMatchesBtn">Find Compatible Matches</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Interactive Biodata Preview & Quick Theme Switcher (5 cols on lg) -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <!-- Action Bar above Preview -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-bold text-stone-700" data-i18n="livePreviewLabel">Live Biodata Preview</span>
+            <span id="active-theme-pill" class="text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-semibold border border-amber-300">
+              Royal Rajasthani Maroon
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchMainTab('themes')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-crimson-800 border border-rose-200 text-xs font-semibold transition cursor-pointer">
+              <i class="fa-solid fa-swatchbook mr-1"></i> <span data-i18n="changeThemeBtn">20k+ Themes</span>
+            </button>
+            <button onclick="printBiodata()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-royalGold-500 to-royalGold-600 hover:from-royalGold-600 hover:to-royalGold-700 text-crimson-950 text-xs font-bold shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-print mr-1"></i> <span data-i18n="printBtn">Print / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick 8 Featured Theme Swatches -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Quick Switch Featured Themes</span>
+            <button onclick="switchMainTab('themes')" class="text-[11px] font-semibold text-crimson-700 hover:underline cursor-pointer">Browse all 20,450+ →</button>
+          </div>
+          <div id="quick-theme-strip" class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-4 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- LIVE RENDERED BIODATA CARD (Printable Area) -->
+        <div id="printable-biodata-area" class="transition-all duration-300">
+          <div id="biodata-card" class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-royalGold-500 bg-gradient-to-b from-crimson-900 via-crimson-800 to-crimson-950 text-amber-50 p-5 sm:p-7">
+            
+            <!-- Ornamental Corner Accents -->
+            <div class="absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-current opacity-50 rounded-tl-lg pointer-events-none"></div>
+            <div class="absolute top-2 right-2 w-8 h-8 border-t-2 border-r-2 border-current opacity-50 rounded-tr-lg pointer-events-none"></div>
+            <div class="absolute bottom-2 left-2 w-8 h-8 border-b-2 border-l-2 border-current opacity-50 rounded-bl-lg pointer-events-none"></div>
+            <div class="absolute bottom-2 right-2 w-8 h-8 border-b-2 border-r-2 border-current opacity-50 rounded-br-lg pointer-events-none"></div>
+
+            <!-- Sacred Header Invocation -->
+            <div class="text-center mb-4">
+              <div id="card-invocation" class="text-xs sm:text-sm font-bold tracking-widest uppercase opacity-90 mb-1">
+                ॥ श्री गणेशाय नमः ॥
+              </div>
+              <div class="inline-block px-4 py-0.5 rounded-full border border-current/30 text-[10px] tracking-[0.25em] uppercase font-semibold opacity-80">
+                MARRIAGE BIODATA
+              </div>
+            </div>
+
+            <!-- Profile Hero Row -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 pb-4 mb-4 border-b border-current/20">
+              <img id="card-photo" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80" alt="Candidate" class="w-24 h-24 rounded-2xl object-cover border-2 border-current shadow-md shrink-0" onerror="this.src='https://placehold.co/200x200/8a1222/f5b041?text=Photo'" />
+              <div class="text-center sm:text-left flex-1">
+                <h2 id="card-name" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">Ananya Sharma</h2>
+                <p id="card-subtitle" class="text-xs sm:text-sm font-medium opacity-90 mt-0.5">28 Yrs • 5' 4" • Brahmin (Kanyakubj)</p>
+                <p id="card-role" class="text-xs opacity-80 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                  <i class="fa-solid fa-briefcase"></i>
+                  <span>Senior Product Manager at Google India</span>
+                </p>
+                <p id="card-loc" class="text-xs opacity-80 mt-0.5 flex items-center justify-center sm:justify-start gap-1.5">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Bengaluru, Karnataka</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- About Summary -->
+            <p id="card-about" class="text-xs italic opacity-90 text-center sm:text-left mb-4 leading-relaxed">
+              "Warm-hearted, family-oriented software architect who loves classical music, weekend treks, and balancing modern ambitions with traditional Indian values."
+            </p>
+
+            <!-- Structured Details Grid -->
+            <div class="space-y-3.5 text-xs">
+              
+              <!-- Section: Personal & Horoscope -->
+              <div class="rounded-xl p-3 bg-black/15 border border-current/15">
+                <h4 class="font-bold uppercase tracking-wider text-[11px] mb-2 flex items-center gap-1.5 opacity-95">
+                  <i class="fa-solid fa-sparkles"></i> Personal & Horoscope Details
+                </h4>
+                <div class="grid grid-cols-2 gap-y-1.5 gap-x-3">
+                  <div><span class="opacity-70">Date of Birth:</span> <strong id="card-dob">14 Aug 1997 (28 Yrs)</strong></div>
+                  <div><span class="opacity-70">Time / Place:</span> <strong id="card-pob">06:45 AM, Patna</strong></div>
+                  <div><span class="opacity-70">Height / Skin:</span> <strong id="card-height">5' 4" • Fair</strong></div>
+                  <div><span class="opacity-70">Rashi / Manglik:</span> <strong id="card-rashi">Dhanu • Non-Manglik</strong></div>
+                  <div><span class="opacity-70">Religion / Tongue:</span> <strong id="card-religion">Hindu • Hindi</strong></div>
+                  <div><span class="opacity-70">Diet / Habits:</span> <strong id="card-diet">Pure Vegetarian</strong></div>
+                </div>
+              </div>
+
+              <!-- Section: Education & Career -->
+              <div class="rounded-xl p-3 bg-black/15 border border-current/15">
+                <h4 class="font-bold uppercase tracking-wider text-[11px] mb-2 flex items-center gap-1.5 opacity-95">
+                  <i class="fa-solid fa-graduation-cap"></i> Education & Career
+                </h4>
+                <div class="space-y-1">
+                  <div><span class="opacity-70">Education:</span> <strong id="card-edu">B.Tech (CS) — NIT Trichy • Exec. PM (ISB)</strong></div>
+                  <div><span class="opacity-70">Profession:</span> <strong id="card-prof">Senior Product Manager — Google India</strong></div>
+                  <div><span class="opacity-70">Annual Income:</span> <strong id="card-income">₹25 - 40 LPA</strong></div>
+                </div>
+              </div>
+
+              <!-- Section: Family Background -->
+              <div class="rounded-xl p-3 bg-black/15 border border-current/15">
+                <h4 class="font-bold uppercase tracking-wider text-[11px] mb-2 flex items-center gap-1.5 opacity-95">
+                  <i class="fa-solid fa-people-roof"></i> Family Background
+                </h4>
+                <div class="space-y-1">
+                  <div><span class="opacity-70">Father:</span> <strong id="card-father">Shri Rajendra Prasad Sharma (Retd. Chief Engineer)</strong></div>
+                  <div><span class="opacity-70">Mother:</span> <strong id="card-mother">Smt. Sunita Sharma (Senior School Principal)</strong></div>
+                  <div><span class="opacity-70">Siblings:</span> <strong id="card-siblings">1 Elder Brother (Married), 1 Younger Sister</strong></div>
+                  <div><span class="opacity-70">Family Type:</span> <strong id="card-famtype">Nuclear • Moderate & Cultured</strong></div>
+                </div>
+              </div>
+
+              <!-- Section: Partner Preference & Contact -->
+              <div class="rounded-xl p-3 bg-black/15 border border-current/15">
+                <h4 class="font-bold uppercase tracking-wider text-[11px] mb-1.5 flex items-center gap-1.5 opacity-95">
+                  <i class="fa-solid fa-heart"></i> Partner Preference & Contact
+                </h4>
+                <p id="card-pref" class="opacity-90 mb-1.5">Age: 27 - 32 Years • Height: 5' 8" to 6' 2" • B.Tech / MBA / Doctor / Civil Services</p>
+                <div class="pt-1.5 border-t border-current/15 flex items-center justify-between text-[11px]">
+                  <span class="opacity-75"><i class="fa-solid fa-phone mr-1"></i> Contact:</span>
+                  <strong id="card-contact">+91 98765 43210 • sharma.family@email.com</strong>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Footer Watermark -->
+            <div class="mt-4 pt-2 border-t border-current/15 flex items-center justify-between text-[10px] opacity-70">
+              <span>Generated via VivahBandhan Studio</span>
+              <span id="card-theme-code">Theme #VB-001</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: 20,000+ DYNAMIC THEME & FORMAT GALLERY            -->
+    <!-- ========================================================= -->
+    <section id="view-themes" class="hidden space-y-6 animate-fade-up">
+      <!-- Gallery Header & Search/Filter Controls -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-stone-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-stone-100">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+              <i class="fa-solid fa-crown text-royalGold-600"></i>
+              <span>20,480+ Curated Indian Wedding Templates</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-crimson-900">Select Your Royal Biodata Theme & Format</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Click any template below to instantly apply its colors, sacred header, borders, and typography to your live biodata.</p>
+          </div>
+          <button onclick="switchMainTab('builder')" class="self-start md:self-center px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-900 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer">
+            <i class="fa-solid fa-eye mr-1.5"></i> Back to Live Biodata
+          </button>
+        </div>
+
+        <!-- Filters Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-stone-400 text-xs"></i>
+            <input type="text" id="theme-search" oninput="filterThemes(1)" placeholder="Search 20,000+ themes (e.g. Royal, Floral, Gold)..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:ring-2 focus:ring-crimson-600" />
+          </div>
+          <select id="theme-cat-filter" onchange="filterThemes(1)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white">
+            <option value="All">All Categories (20,480)</option>
+            <option value="Royal Heritage">Royal Heritage & Palace (5,200)</option>
+            <option value="Floral & Pastel">Floral & Modern Pastel (4,850)</option>
+            <option value="Sacred & Traditional">Sacred & Temple Gold (6,130)</option>
+            <option value="Minimalist Executive">Minimalist Executive (4,300)</option>
+          </select>
+          <select id="theme-religion-filter" onchange="filterThemes(1)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white">
+            <option value="All">All Sacred Headers / Invocations</option>
+            <option value="Hindu">Hindu (॥ श्री गणेशाय नमः ॥)</option>
+            <option value="Sikh">Sikh (ੴ ਸਤਿ ਨਾਮੁ)</option>
+            <option value="Muslim">Muslim (بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم)</option>
+            <option value="Jain">Jain (॥ ॐ श्री महावीराय नमः ॥)</option>
+            <option value="Christian">Christian (With God's Grace)</option>
+            <option value="Universal">Universal / Classic (Marriage Biodata)</option>
+          </select>
+          <div class="flex items-center justify-between bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 text-xs">
+            <span class="text-stone-500">Showing:</span>
+            <strong id="theme-count-label" class="text-crimson-800">20,480 Templates</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured 8 Signature Live Themes Banner -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-600 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-star text-royalGold-500"></i>
+          <span>8 Signature Designer Master Themes</span>
+        </h3>
+        <div id="featured-themes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Paginated 20,000+ Virtualized Theme Catalog -->
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-stone-800 text-base">All 20,000+ Theme Variations Explorer</h3>
+          <div class="flex items-center gap-2">
+            <button onclick="changeThemePage(-1)" id="theme-prev-page" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold hover:bg-stone-100 disabled:opacity-40 cursor-pointer">
+              ← Prev Page
+            </button>
+            <span id="theme-page-indicator" class="text-xs font-bold text-crimson-800 px-2">Page 1 of 1,280</span>
+            <button onclick="changeThemePage(1)" id="theme-next-page" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold hover:bg-stone-100 cursor-pointer">
+              Next Page →
+            </button>
+          </div>
+        </div>
+
+        <div id="paginated-themes-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <!-- 16 items per page across 1,280 pages = 20,480 unique theme combinations -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SMART MATCHMAKING ENGINE ("MATCH FINDER")         -->
+    <!-- ========================================================= -->
+    <section id="view-matches" class="hidden space-y-6 animate-fade-up">
+      
+      <!-- Matchmaking Hero & Filter Bar -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-stone-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-100">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                <i class="fa-solid fa-sparkles mr-1"></i> AI Kundli & Biodata Sync Active
+              </span>
+              <span class="text-xs text-stone-500">Matching for <strong id="match-for-name" class="text-crimson-800">Ananya Sharma</strong></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-crimson-900">Recommended Compatible Matches</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Compatibility scores (%) are dynamically calculated from your entered biodata, community, city, and partner preferences.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl text-xs">
+              <span class="text-stone-500">Sent Interests:</span>
+              <strong id="sent-interest-count" class="text-crimson-800 ml-1 text-sm">0</strong>
+            </div>
+            <button onclick="switchMainTab('builder')" class="px-4 py-2.5 rounded-xl border border-crimson-700 text-crimson-800 hover:bg-rose-50 text-xs font-semibold transition cursor-pointer">
+              <i class="fa-solid fa-sliders mr-1"></i> Edit My Preferences
+            </button>
+          </div>
+        </div>
+
+        <!-- Match Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-4">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Looking For</label>
+            <select id="match-filter-gender" onchange="renderMatches()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white">
+              <option value="Auto" selected>Auto (Based on Biodata)</option>
+              <option value="Male">Grooms (Male)</option>
+              <option value="Female">Brides (Female)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Age Group</label>
+            <select id="match-filter-age" onchange="renderMatches()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white">
+              <option value="All">All Ages (24 - 36 Yrs)</option>
+              <option value="24-28">24 - 28 Years</option>
+              <option value="28-32">28 - 32 Years</option>
+              <option value="32+">32+ Years</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Community / Religion</label>
+            <select id="match-filter-religion" onchange="renderMatches()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white">
+              <option value="All">All Communities</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Sikh">Sikh</option>
+              <option value="Jain">Jain</option>
+              <option value="Muslim">Muslim</option>
+              <option value="Christian">Christian</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">City / Location</label>
+            <input type="text" id="match-filter-city" oninput="renderMatches()" placeholder="e.g. Bengaluru, Delhi, Mumbai..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Profession</label>
+            <input type="text" id="match-filter-prof" oninput="renderMatches()" placeholder="e.g. Engineer, Doctor, IAS..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Cards Grid -->
+      <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Match Profile Detail Modal (Clean Custom Modal, Zero alert()) -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-royalGold-500 animate-fade-up">
+      <div class="bg-gradient-to-r from-crimson-900 to-crimson-800 text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-id-card text-royalGold-400"></i>
+          <h3 class="font-bold text-base">Verified Match Biodata Summary</h3>
+        </div>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="profile-modal-body" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 text-xs py-5 px-4 mt-10 border-t border-stone-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-royal text-royalGold-400 font-bold text-sm">VivahBandhan</span>
+        <span>• Inspired by Shaadi.com • 20,480+ Biodata Templates</span>
+      </div>
+      <div>Made with ❤️ for Modern Indian Families • Hindi & English Ready</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. STATE MANAGEMENT
+    let currentLang = 'en';
+    let currentStep = 1;
+    let selectedThemeId = 'VB-001';
+    let currentThemePage = 1;
+    const THEMES_PER_PAGE = 16;
+    const TOTAL_VIRTUAL_THEMES = 20480; // 1,280 pages * 16 = 20,480 themes
+    let sentInterests = new Set();
+
+    // 8 Signature Designer Master Themes
+    const SIGNATURE_THEMES = [
+      {
+        id: 'VB-001',
+        name: 'Royal Rajasthani Maroon',
+        category: 'Royal Heritage',
+        religion: 'Hindu',
+        invocation: '॥ श्री गणेशाय नमः ॥',
+        cardClass: 'bg-gradient-to-b from-crimson-900 via-crimson-800 to-crimson-950 text-amber-50 border-royalGold-500',
+        swatchBg: 'linear-gradient(135deg, #5c0915, #b91c2c)',
+        swatchBorder: '#d4af37',
+        fontClass: 'font-serif'
+      },
+      {
+        id: 'VB-002',
+        name: 'Emerald Silk Heritage',
+        category: 'Royal Heritage',
+        religion: 'Muslim',
+        invocation: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم',
+        cardClass: 'bg-gradient-to-b from-emerald-950 via-emerald-900 to-teal-950 text-amber-100 border-amber-400',
+        swatchBg: 'linear-gradient(135deg, #022c22, #065f46)',
+        swatchBorder: '#fbbf24',
+        fontClass: 'font-serif'
+      },
+      {
+        id: 'VB-003',
+        name: 'Golden Mandala Ivory',
+        category: 'Sacred & Traditional',
+        religion: 'Hindu',
+        invocation: '॥ ॐ श्री गणेशाय नमः ॥',
+        cardClass: 'bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100 text-amber-950 border-amber-600',
+        swatchBg: 'linear-gradient(135deg, #fffbeb, #fde68a)',
+        swatchBorder: '#d97706',
+        fontClass: 'font-classic'
+      },
+      {
+        id: 'VB-004',
+        name: 'Modern Minimalist Pearl',
+        category: 'Minimalist Executive',
+        religion: 'Universal',
+        invocation: 'MARRIAGE PROFILE',
+        cardClass: 'bg-white text-slate-800 border-slate-800',
+        swatchBg: 'linear-gradient(135deg, #ffffff, #f1f5f9)',
+        swatchBorder: '#1e293b',
+        fontClass: 'font-sans'
+      },
+      {
+        id: 'VB-005',
+        name: 'Classic Pastel Rose',
+        category: 'Floral & Pastel',
+        religion: 'Universal',
+        invocation: '॥ शुभ विवाह ॥',
+        cardClass: 'bg-gradient-to-b from-rose-50 via-pink-50 to-rose-100 text-rose-950 border-rose-400',
+        swatchBg: 'linear-gradient(135deg, #fff1f2, #fecdd3)',
+        swatchBorder: '#fb7185',
+        fontClass: 'font-serif'
+      },
+      {
+        id: 'VB-006',
+        name: 'South Indian Temple Gold',
+        category: 'Sacred & Traditional',
+        religion: 'Hindu',
+        invocation: '॥ श्री वेंकटेशाय नमः ॥',
+        cardClass: 'bg-gradient-to-b from-yellow-900 via-amber-900 to-red-950 text-yellow-200 border-yellow-400',
+        swatchBg: 'linear-gradient(135deg, #713f12, #991b1b)',
+        swatchBorder: '#facc15',
+        fontClass: 'font-serif'
+      },
+      {
+        id: 'VB-007',
+        name: 'Bengali Lal-Paar Heritage',
+        category: 'Sacred & Traditional',
+        religion: 'Hindu',
+        invocation: '॥ শুভ বিবাহ ॥',
+        cardClass: 'bg-gradient-to-b from-stone-50 via-red-50 to-stone-100 text-red-950 border-red-700',
+        swatchBg: 'linear-gradient(135deg, #ffffff, #fee2e2)',
+        swatchBorder: '#b91c1c',
+        fontClass: 'font-serif'
+      },
+      {
+        id: 'VB-008',
+        name: 'Anand Karaj Royal Blue',
+        category: 'Royal Heritage',
+        religion: 'Sikh',
+        invocation: 'ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ',
+        cardClass: 'bg-gradient-to-b from-indigo-950 via-blue-900 to-slate-950 text-amber-200 border-amber-400',
+        swatchBg: 'linear-gradient(135deg, #1e1b4b, #1e3a8a)',
+        swatchBorder: '#fbbf24',
+        fontClass: 'font-serif'
+      }
+    ];
+
+    // Procedural Generator for 20,480+ Themes
+    const PALETTE_VARIATIONS = [
+      { name: 'Crimson Gold', bg: 'bg-gradient-to-b from-crimson-900 to-crimson-950 text-amber-50 border-royalGold-500', swatch: '#8a1222', border: '#d4af37', cat: 'Royal Heritage' },
+      { name: 'Saffron Temple', bg: 'bg-gradient-to-b from-orange-50 to-amber-100 text-orange-950 border-orange-600', swatch: '#ffedd5', border: '#ea580c', cat: 'Sacred & Traditional' },
+      { name: 'Emerald Velvet', bg: 'bg-gradient-to-b from-emerald-900 to-teal-950 text-emerald-50 border-amber-400', swatch: '#064e3b', border: '#fbbf24', cat: 'Royal Heritage' },
+      { name: 'Blush Lotus', bg: 'bg-gradient-to-b from-pink-50 to-rose-100 text-rose-950 border-pink-400', swatch: '#fce7f3', border: '#f472b6', cat: 'Floral & Pastel' },
+      { name: 'Ivory Executive', bg: 'bg-stone-50 text-stone-900 border-stone-700', swatch: '#fafaf9', border: '#44403c', cat: 'Minimalist Executive' },
+      { name: 'Peacock Indigo', bg: 'bg-gradient-to-b from-indigo-950 to-blue-950 text-sky-100 border-amber-300', swatch: '#1e1b4b', border: '#fcd34d', cat: 'Royal Heritage' },
+      { name: 'Sandalwood Cream', bg: 'bg-gradient-to-b from-amber-50 to-yellow-100 text-stone-900 border-amber-700', swatch: '#fef3c7', border: '#b45309', cat: 'Sacred & Traditional' },
+      { name: 'Lavender Mist', bg: 'bg-gradient-to-b from-purple-50 to-fuchsia-100 text-purple-950 border-purple-400', swatch: '#f3e8ff', border: '#c084fc', cat: 'Floral & Pastel' }
+    ];
+
+    const MOTIF_NAMES = [
+      'Mandala', 'Zardozi', 'Bandhani', 'Kanjeevaram', 'Lotus', 'Peacock', 'Darbar', 'Jharokha',
+      'Kundli', 'Chandan', 'Gulab', 'Shehnai', 'Kalash', 'Alpona', 'Phulkari', 'Pashmina'
+    ];
+
+    const RELIGION_HEADERS = [
+      { rel: 'Hindu', text: '॥ श्री गणेशाय नमः ॥' },
+      { rel: 'Sikh', text: 'ੴ ਸਤਿ ਨਾਮੁ' },
+      { rel: 'Muslim', text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم' },
+      { rel: 'Jain', text: '॥ ॐ श्री महावीराय नमः ॥' },
+      { rel: 'Christian', text: 'With God\'s Abundant Grace' },
+      { rel: 'Universal', text: 'MARRIAGE BIODATA' }
+    ];
+
+    function getVirtualThemeByIndex(index) {
+      if (index < SIGNATURE_THEMES.length) {
+        return SIGNATURE_THEMES[index];
+      }
+      const pal = PALETTE_VARIATIONS[index % PALETTE_VARIATIONS.length];
+      const motif = MOTIF_NAMES[Math.floor(index / 8) % MOTIF_NAMES.length];
+      const relObj = RELIGION_HEADERS[Math.floor(index / 128) % RELIGION_HEADERS.length];
+      const edition = Math.floor(index / 768) + 1;
+      const code = `VB-${String(index + 1).padStart(5, '0')}`;
+      return {
+        id: code,
+        name: `${pal.name} ${motif} Ed.${edition}`,
+        category: pal.cat,
+        religion: relObj.rel,
+        invocation: relObj.text,
+        cardClass: pal.bg,
+        swatchBg: pal.swatch,
+        swatchBorder: pal.border,
+        fontClass: index % 3 === 0 ? 'font-serif' : (index % 3 === 1 ? 'font-classic' : 'font-sans')
+      };
+    }
+
+    // 2. SAMPLE MATCHMAKING DATABASE
+    const CANDIDATE_PROFILES = [
+      {
+        id: 'SH-101',
+        name: 'Rohan Kulkarni',
+        gender: 'Male',
+        age: 29,
+        height: '5\' 11"',
+        religion: 'Hindu',
+        community: 'Brahmin',
+        city: 'Bengaluru',
+        profession: 'Staff Software Engineer at Microsoft',
+        education: 'M.Tech, IIT Bombay',
+        income: '₹45 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80',
+        family: 'Father: Retd. Bank AGM • Mother: Homemaker • 1 Sister (Married)',
+        about: 'Tech enthusiast, classical tabla player, and avid traveler looking for a caring, intellectually curious partner.'
+      },
+      {
+        id: 'SH-102',
+        name: 'Dr. Aditya Verma',
+        gender: 'Male',
+        age: 30,
+        height: '6\' 0"',
+        religion: 'Hindu',
+        community: 'Kayastha',
+        city: 'Delhi NCR',
+        profession: 'Senior Resident Cardiologist (AIIMS)',
+        education: 'MBBS, MD Medicine',
+        income: '₹32 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+        family: 'Father: Senior Advocate • Mother: Professor • Nuclear Cultured Family',
+        about: 'Dedicated doctor who values simplicity, family warmth, and weekend literature discussions.'
+      },
+      {
+        id: 'SH-103',
+        name: 'Siddharth Mishra',
+        gender: 'Male',
+        age: 28,
+        height: '5\' 10"',
+        religion: 'Hindu',
+        community: 'Brahmin',
+        city: 'Bengaluru',
+        profession: 'Product Lead at Razorpay',
+        education: 'B.Tech NIT Warangal, MBA IIM Kozhikode',
+        income: '₹38 LPA',
+        manglik: 'Anshik Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
+        family: 'Hometown: Patna • Father: IAS Officer • Mother: Social Worker',
+        about: 'Grounded Bihari roots with global exposure. Enjoys badminton, coffee brewing, and family gatherings.'
+      },
+      {
+        id: 'SH-104',
+        name: 'Kabir Singhania',
+        gender: 'Male',
+        age: 31,
+        height: '6\' 1"',
+        religion: 'Jain',
+        community: 'Agarwal / Jain',
+        city: 'Mumbai',
+        profession: 'Investment Banker at Goldman Sachs',
+        education: 'CA, MBA ISB Hyderabad',
+        income: '₹65 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80',
+        family: 'Joint Business Family in South Mumbai • Liberal & Traditional blend',
+        about: 'Passionate about sustainable finance, trekking in the Himalayas, and music.'
+      },
+      {
+        id: 'SH-105',
+        name: 'Harpreet Singh Gill',
+        gender: 'Male',
+        age: 29,
+        height: '6\' 0"',
+        religion: 'Sikh',
+        community: 'Jat Sikh',
+        city: 'Chandigarh',
+        profession: 'Founder — AgriTech Export Co.',
+        education: 'MBA, Symbiosis Pune',
+        income: '₹40 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Eggetarian',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+        family: 'Well-established family in Chandigarh • Warm & hospitable',
+        about: 'Entrepreneur at heart, fitness lover, and deeply attached to Punjabi culture.'
+      },
+      {
+        id: 'SH-106',
+        name: 'Priya Nair',
+        gender: 'Female',
+        age: 27,
+        height: '5\' 5"',
+        religion: 'Hindu',
+        community: 'Nair',
+        city: 'Bengaluru',
+        profession: 'UX Design Lead at Adobe',
+        education: 'M.Des, NID Ahmedabad',
+        income: '₹28 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80',
+        family: 'Father: Retd. Naval Commander • Mother: Carnatic Vocalist',
+        about: 'Creative designer who loves classical dance, pottery, and meaningful conversations.'
+      },
+      {
+        id: 'SH-107',
+        name: 'Dr. Meera Joshi',
+        gender: 'Female',
+        age: 28,
+        height: '5\' 4"',
+        religion: 'Hindu',
+        community: 'Brahmin',
+        city: 'Pune',
+        profession: 'Dermatologist & Clinic Founder',
+        education: 'MBBS, MD Dermatology',
+        income: '₹30 LPA',
+        manglik: 'Non-Manglik',
+        diet: 'Pure Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=300&q=80',
+        family: 'Father: Chartered Accountant • Mother: Gynecologist',
+        about: 'Empathetic, joyful, and family-centric doctor seeking an honest, ambitious companion.'
+      },
+      {
+        id: 'SH-108',
+        name: 'Zoya Siddiqui',
+        gender: 'Female',
+        age: 26,
+        height: '5\' 6"',
+        religion: 'Muslim',
+        community: 'Sunni',
+        city: 'Hyderabad',
+        profession: 'Data Scientist at Amazon',
+        education: 'MS Data Science, IIIT Hyderabad',
+        income: '₹34 LPA',
+        manglik: 'Don\'t Believe',
+        diet: 'Non-Vegetarian',
+        photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
+        family: 'Father: Civil Engineer • Mother: Urdu Literature Professor',
+        about: 'Book lover, foodie, and AI researcher looking for a kind and progressive partner.'
+      }
+    ];
+
+    // 3. BILINGUAL DICTIONARY (ENGLISH / HINDI)
+    const I18N = {
+      en: {
+        tagline: '20,000+ Royal Biodata Themes & AI Matchmaking',
+        tabBuilder: 'Biodata Builder',
+        tabThemes: '20,000+ Themes',
+        tabMatches: 'Match Finder',
+        demoFill: 'Auto-Fill Demo',
+        formTitle: 'Create Professional Marriage Biodata',
+        formSubtitle: 'Fill details below — your royal card & compatible matches update automatically.',
+        step1: 'Personal',
+        step2: 'Family',
+        step3: 'Career',
+        step4: 'Horoscope',
+        step5: 'Partner',
+        personalHeading: '1. Personal & Basic Details',
+        familyHeading: '2. Family Background & Roots',
+        careerHeading: '3. Education & Professional Career',
+        horoscopeHeading: '4. Kundli, Horoscope & Lifestyle',
+        partnerHeading: '5. Ideal Partner Preferences (Powers Match Finder)',
+        prevBtn: 'Previous',
+        nextBtn: 'Save & Next',
+        findMatchesBtn: 'Find Compatible Matches',
+        livePreviewLabel: 'Live Biodata Preview',
+        changeThemeBtn: '20k+ Themes',
+        printBtn: 'Print / PDF'
+      },
+      hi: {
+        tagline: '20,000+ शाही बायोडाटा थीम और स्मार्ट मैचमेकिंग',
+        tabBuilder: 'बायोडाटा बनाएं',
+        tabThemes: '20,000+ थीम्स',
+        tabMatches: 'मैच खोजें',
+        demoFill: 'डेमो भरें',
+        formTitle: 'प्रोफेशनल विवाह बायोडाटा तैयार करें',
+        formSubtitle: 'नीचे विवरण भरें — आपका बायोडाटा कार्ड और उपयुक्त रिश्ते तुरंत तैयार हो जाएंगे।',
+        step1: 'व्यक्तिगत',
+        step2: 'परिवार',
+        step3: 'शिक्षा/करियर',
+        step4: 'कुंडली',
+        step5: 'पसंद',
+        personalHeading: '1. व्यक्तिगत एवं बुनियादी विवरण',
+        familyHeading: '2. पारिवारिक पृष्ठभूमि',
+        careerHeading: '3. शिक्षा एवं करियर विवरण',
+        horoscopeHeading: '4. कुंडली, राशि एवं जीवनशैली',
+        partnerHeading: '5. जीवनसाथी की पसंद (मैच फाइंडर हेतु)',
+        prevBtn: 'पिछला',
+        nextBtn: 'सेव करें और आगे बढ़ें',
+        findMatchesBtn: 'उपयुक्त मैच देखें',
+        livePreviewLabel: 'लाइव बायोडाटा प्रीव्यू',
+        changeThemeBtn: '20k+ थीम्स',
+        printBtn: 'प्रिंट / PDF'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'हिंदी / EN' : 'EN / हिंदी';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+      showToast(currentLang === 'hi' ? 'भाषा हिंदी में बदल दी गई है' : 'Language switched to English');
+    }
+
+    // 4. NAVIGATION TABS & STEPPER
+    function switchMainTab(tabName) {
+      ['builder', 'themes', 'matches'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.classList.remove('bg-gradient-to-r', 'from-royalGold-500', 'to-royalGold-600', 'text-crimson-950', 'shadow');
+        navBtn.classList.add('text-rose-100');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.remove('text-rose-100');
+      activeBtn.classList.add('bg-gradient-to-r', 'from-royalGold-500', 'to-royalGold-600', 'text-crimson-950', 'shadow');
+
+      if (tabName === 'matches') {
+        renderMatches();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      for (let i = 1; i <= 5; i++) {
+        const panel = document.getElementById(`form-step-${i}`);
+        const pill = document.getElementById(`step-btn-${i}`);
+        if (i === step) {
+          panel.classList.remove('hidden');
+          pill.classList.remove('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+          pill.classList.add('bg-crimson-800', 'text-white', 'shadow-sm');
+        } else {
+          panel.classList.add('hidden');
+          pill.classList.remove('bg-crimson-800', 'text-white', 'shadow-sm');
+          pill.classList.add('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+        }
+      }
+
+      document.getElementById('btn-prev-step').disabled = (step === 1);
+      if (step === 5) {
+        document.getElementById('btn-next-step').classList.add('hidden');
+        document.getElementById('btn-find-matches-cta').classList.remove('hidden');
+      } else {
+        document.getElementById('btn-next-step').classList.remove('hidden');
+        document.getElementById('btn-find-matches-cta').classList.add('hidden');
+      }
+    }
+
+    function changeStep(delta) {
+      const target = currentStep + delta;
+      if (target >= 1 && target <= 5) {
+        goToStep(target);
+      }
+    }
+
+    // 5. LIVE BIODATA UPDATER
+    function calculateAge(dobStr) {
+      if (!dobStr) return 27;
+      const dob = new Date(dobStr);
+      const diff = Date.now() - dob.getTime();
+      const ageDt = new Date(diff);
+      return Math.abs(ageDt.getUTCFullYear() - 1970);
+    }
+
+    function formatPrettyDate(dobStr) {
+      if (!dobStr) return '14 Aug 1997';
+      const d = new Date(dobStr);
+      if (isNaN(d.getTime())) return dobStr;
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function updateBiodata() {
+      const name = document.getElementById('inp-name').value.trim() || 'Your Full Name';
+      const gender = document.getElementById('inp-gender').value;
+      const dob = document.getElementById('inp-dob').value;
+      const age = calculateAge(dob);
+      const height = document.getElementById('inp-height').value;
+      const complexion = document.getElementById('inp-complexion').value;
+      const religion = document.getElementById('inp-religion').value;
+      const tongue = document.getElementById('inp-tongue').value.trim();
+      const caste = document.getElementById('inp-caste').value.trim();
+      const city = document.getElementById('inp-city').value.trim();
+      const about = document.getElementById('inp-about').value.trim();
+
+      const father = document.getElementById('inp-father').value.trim();
+      const fatherOcc = document.getElementById('inp-father-occ').value.trim();
+      const mother = document.getElementById('inp-mother').value.trim();
+      const motherOcc = document.getElementById('inp-mother-occ').value.trim();
+      const brothers = document.getElementById('inp-brothers').value.trim();
+      const sisters = document.getElementById('inp-sisters').value.trim();
+      const famType = document.getElementById('inp-family-type').value;
+      const contact = document.getElementById('inp-contact').value.trim();
+
+      const edu = document.getElementById('inp-edu').value.trim();
+      const pg = document.getElementById('inp-pg').value.trim();
+      const prof = document.getElementById('inp-profession').value.trim();
+      const company = document.getElementById('inp-company').value.trim();
+      const income = document.getElementById('inp-income').value;
+
+      const tob = document.getElementById('inp-tob').value.trim();
+      const pob = document.getElementById('inp-pob').value.trim();
+      const rashi = document.getElementById('inp-rashi').value.trim();
+      const manglik = document.getElementById('inp-manglik').value;
+      const diet = document.getElementById('inp-diet').value;
+
+      const prefAge = document.getElementById('inp-pref-age').value.trim();
+      const prefHeight = document.getElementById('inp-pref-height').value.trim();
+      const prefEdu = document.getElementById('inp-pref-edu').value.trim();
+
+      // Update Live Preview DOM
+      document.getElementById('card-name').textContent = name;
+      document.getElementById('card-subtitle').textContent = `${age} Yrs • ${height} • ${caste || religion}`;
+      document.getElementById('card-role').querySelector('span').textContent = `${prof}${company ? ' at ' + company : ''}`;
+      document.getElementById('card-loc').querySelector('span').textContent = city;
+      document.getElementById('card-about').textContent = about ? `"${about}"` : '';
+
+      document.getElementById('card-dob').textContent = `${formatPrettyDate(dob)} (${age} Yrs)`;
+      document.getElementById('card-pob').textContent = `${tob}${pob ? ', ' + pob : ''}`;
+      document.getElementById('card-height').textContent = `${height} • ${complexion}`;
+      document.getElementById('card-rashi').textContent = `${rashi} • ${manglik}`;
+      document.getElementById('card-religion').textContent = `${religion}${tongue ? ' • ' + tongue : ''}`;
+      document.getElementById('card-diet').textContent = diet.split('•')[0].trim();
+
+      document.getElementById('card-edu').textContent = `${edu}${pg ? ' • ' + pg : ''}`;
+      document.getElementById('card-prof').textContent = `${prof}${company ? ' — ' + company : ''}`;
+      document.getElementById('card-income').textContent = income;
+
+      document.getElementById('card-father').textContent = `${father}${fatherOcc ? ' (' + fatherOcc + ')' : ''}`;
+      document.getElementById('card-mother').textContent = `${mother}${motherOcc ? ' (' + motherOcc + ')' : ''}`;
+      document.getElementById('card-siblings').textContent = [brothers, sisters].filter(Boolean).join(' • ') || '—';
+      document.getElementById('card-famtype').textContent = famType;
+
+      document.getElementById('card-pref').textContent = `Age: ${prefAge} • Height: ${prefHeight} • ${prefEdu}`;
+      document.getElementById('card-contact').textContent = contact;
+      document.getElementById('match-for-name').textContent = name;
+
+      // Update Completion Percentage
+      const fields = [name, dob, caste, city, father, mother, edu, prof, tob, pob, prefAge];
+      const filled = fields.filter(f => f && f.length > 0).length;
+      const pct = Math.min(100, Math.round((filled / fields.length) * 100));
+      document.getElementById('completion-text').textContent = `${pct}% Ready`;
+      document.getElementById('completion-bar').style.width = `${pct}%`;
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('form-avatar-preview').src = e.target.result;
+        document.getElementById('card-photo').src = e.target.result;
+        showToast('Profile photo updated on Biodata card!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPresetAvatar(url, gender) {
+      document.getElementById('form-avatar-preview').src = url;
+      document.getElementById('card-photo').src = url;
+      if (gender) {
+        document.getElementById('inp-gender').value = gender;
+      }
+      updateBiodata();
+      showToast('Preset portrait applied!');
+    }
+
+    function fillSampleData() {
+      const isCurrentlyFemale = document.getElementById('inp-gender').value === 'Female';
+      if (isCurrentlyFemale) {
+        // Switch to Groom sample
+        document.getElementById('inp-name').value = 'Aarav Rajvanshi';
+        document.getElementById('inp-gender').value = 'Male';
+        document.getElementById('inp-dob').value = '1995-11-22';
+        document.getElementById('inp-height').value = '5\' 10"';
+        document.getElementById('inp-caste').value = 'Rajput (Suryavanshi) • Kashyap';
+        document.getElementById('inp-city').value = 'Mumbai, Maharashtra (Hometown: Jaipur)';
+        document.getElementById('inp-edu').value = 'B.Tech IIT Delhi • MBA IIM Ahmedabad';
+        document.getElementById('inp-profession').value = 'Vice President — Strategy';
+        document.getElementById('inp-company').value = 'Tata Digital, Mumbai';
+        document.getElementById('inp-income').value = '₹40 - 75 LPA';
+        setPresetAvatar('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&q=80', 'Male');
+        showToast('Loaded Groom Sample Biodata (Aarav Rajvanshi)');
+      } else {
+        // Switch to Bride sample
+        document.getElementById('inp-name').value = 'Ananya Sharma';
+        document.getElementById('inp-gender').value = 'Female';
+        document.getElementById('inp-dob').value = '1997-08-14';
+        document.getElementById('inp-height').value = '5\' 4"';
+        document.getElementById('inp-caste').value = 'Brahmin (Kanyakubj) • Bharadwaj';
+        document.getElementById('inp-city').value = 'Bengaluru, Karnataka (Hometown: Patna)';
+        document.getElementById('inp-edu').value = 'B.Tech (Computer Science) — NIT Trichy';
+        document.getElementById('inp-profession').value = 'Senior Product Manager';
+        document.getElementById('inp-company').value = 'Google India, Bengaluru';
+        document.getElementById('inp-income').value = '₹25 - 40 LPA';
+        setPresetAvatar('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80', 'Female');
+        showToast('Loaded Bride Sample Biodata (Ananya Sharma)');
+      }
+      updateBiodata();
+    }
+
+    function printBiodata() {
+      showToast('Preparing high-resolution printable Biodata PDF...');
+      setTimeout(() => {
+        window.print();
+      }, 350);
+    }
+
+    // 6. THEME ENGINE (8 SIGNATURE + 20,480 PAGINATED THEMES)
+    function applyTheme(themeObj) {
+      selectedThemeId = themeObj.id;
+      const card = document.getElementById('biodata-card');
+      card.className = `relative rounded-2xl overflow-hidden shadow-xl border-4 p-5 sm:p-7 transition-all duration-300 ${themeObj.cardClass} ${themeObj.fontClass}`;
+      document.getElementById('card-invocation').textContent = themeObj.invocation;
+      document.getElementById('card-theme-code').textContent = `Theme #${themeObj.id}`;
+      document.getElementById('active-theme-pill').textContent = themeObj.name;
+
+      renderQuickThemeStrip();
+      showToast(`Applied Theme: ${themeObj.name}`);
+    }
+
+    function renderQuickThemeStrip() {
+      const strip = document.getElementById('quick-theme-strip');
+      strip.innerHTML = SIGNATURE_THEMES.map(t => {
+        const isSelected = t.id === selectedThemeId;
+        return `
+          <button onclick='applyTheme(${JSON.stringify(t)})' class="group flex flex-col items-center p-1.5 rounded-xl border transition cursor-pointer ${isSelected ? 'border-crimson-700 bg-rose-50 ring-2 ring-crimson-600/30' : 'border-stone-200 hover:border-royalGold-500 bg-white'}" title="${t.name}">
+            <span class="w-7 h-7 rounded-full shadow-inner border-2 mb-1 block" style="background: ${t.swatchBg}; border-color: ${t.swatchBorder};"></span>
+            <span class="text-[10px] font-semibold text-stone-700 truncate w-full text-center">${t.name.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFeaturedThemesGrid() {
+      const grid = document.getElementById('featured-themes-grid');
+      grid.innerHTML = SIGNATURE_THEMES.map(t => `
+        <div onclick='applyThemeAndPreview(${JSON.stringify(t)})' class="group cursor-pointer rounded-2xl overflow-hidden border-2 border-stone-200 hover:border-royalGold-500 shadow-sm hover:shadow-lg transition bg-white flex flex-col">
+          <div class="p-4 h-36 flex flex-col justify-between relative ${t.cardClass} ${t.fontClass}">
+            <div class="text-[10px] text-center opacity-85 font-bold">${t.invocation}</div>
+            <div class="text-center">
+              <div class="text-sm font-bold">Ananya & Aarav</div>
+              <div class="text-[10px] opacity-80">Royal Marriage Biodata</div>
+            </div>
+            <div class="flex justify-between items-center text-[9px] opacity-75">
+              <span>${t.id}</span>
+              <span>${t.religion}</span>
+            </div>
+          </div>
+          <div class="p-3 flex items-center justify-between bg-white">
+            <div>
+              <h4 class="font-bold text-xs text-stone-800 group-hover:text-crimson-800">${t.name}</h4>
+              <span class="text-[10px] text-stone-500">${t.category}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-crimson-800 group-hover:bg-crimson-800 group-hover:text-white text-[11px] font-semibold transition">
+              Apply
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyThemeAndPreview(themeObj) {
+      applyTheme(themeObj);
+      switchMainTab('builder');
+    }
+
+    // Filtered & Paginated 20,480 Themes Explorer
+    let filteredVirtualIndices = [];
+
+    function filterThemes(resetPage = 1) {
+      const query = document.getElementById('theme-search').value.trim().toLowerCase();
+      const cat = document.getElementById('theme-cat-filter').value;
+      const rel = document.getElementById('theme-religion-filter').value;
+
+      filteredVirtualIndices = [];
+      for (let i = 0; i < TOTAL_VIRTUAL_THEMES; i++) {
+        const t = getVirtualThemeByIndex(i);
+        if (cat !== 'All' && t.category !== cat) continue;
+        if (rel !== 'All' && t.religion !== rel) continue;
+        if (query && !t.name.toLowerCase().includes(query) && !t.id.toLowerCase().includes(query) && !t.category.toLowerCase().includes(query)) continue;
+        filteredVirtualIndices.push(i);
+      }
+
+      document.getElementById('theme-count-label').textContent = `${filteredVirtualIndices.length.toLocaleString()} Templates`;
+      currentThemePage = resetPage;
+      renderPaginatedThemes();
+    }
+
+    function renderPaginatedThemes() {
+      const totalPages = Math.max(1, Math.ceil(filteredVirtualIndices.length / THEMES_PER_PAGE));
+      if (currentThemePage > totalPages) currentThemePage = totalPages;
+
+      const start = (currentThemePage - 1) * THEMES_PER_PAGE;
+      const slice = filteredVirtualIndices.slice(start, start + THEMES_PER_PAGE);
+
+      document.getElementById('theme-page-indicator').textContent = `Page ${currentThemePage.toLocaleString()} of ${totalPages.toLocaleString()}`;
+      document.getElementById('theme-prev-page').disabled = (currentThemePage <= 1);
+      document.getElementById('theme-next-page').disabled = (currentThemePage >= totalPages);
+
+      const grid = document.getElementById('paginated-themes-grid');
+      if (slice.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-stone-500 text-sm">No templates matched your search. Try clearing filters!</div>`;
+        return;
+      }
+
+      grid.innerHTML = slice.map(idx => {
+        const t = getVirtualThemeByIndex(idx);
+        return `
+          <button onclick='applyThemeAndPreview(${JSON.stringify(t)})' class="group text-left rounded-xl overflow-hidden border border-stone-200 hover:border-crimson-700 shadow-xs hover:shadow-md transition bg-white flex flex-col cursor-pointer">
+            <div class="h-20 p-2 flex flex-col justify-between ${t.cardClass}">
+              <span class="text-[8px] opacity-80 truncate text-center block">${t.invocation}</span>
+              <span class="text-[10px] font-bold text-center block truncate">Biodata</span>
+              <span class="text-[8px] opacity-70 text-right block">${t.id}</span>
+            </div>
+            <div class="p-2 bg-white">
+              <div class="text-[10px] font-bold text-stone-800 truncate group-hover:text-crimson-800">${t.name}</div>
+              <div class="text-[9px] text-stone-400 truncate">${t.religion}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function changeThemePage(delta) {
+      currentThemePage += delta;
+      renderPaginatedThemes();
+    }
+
+    // 7. SMART MATCHMAKING ENGINE
+    function computeCompatibility(profile) {
+      let score = 74; // Base compatibility
+      const userReligion = document.getElementById('inp-religion').value;
+      const userCaste = document.getElementById('inp-caste').value.toLowerCase();
+      const userCity = document.getElementById('inp-city').value.toLowerCase();
+      const userManglik = document.getElementById('inp-manglik').value;
+      const userDiet = document.getElementById('inp-diet').value.toLowerCase();
+
+      if (profile.religion === userReligion) score += 9;
+      if (userCaste && profile.community.toLowerCase().includes(userCaste.split(' ')[0])) score += 6;
+      if (userCity && userCity.includes(profile.city.toLowerCase())) score += 5;
+      if (profile.manglik === userManglik) score += 3;
+      if (userDiet.includes('vegetarian') && profile.diet.toLowerCase().includes('vegetarian')) score += 2;
+
+      return Math.min(99, score);
+    }
+
+    function renderMatches() {
+      const userGender = document.getElementById('inp-gender').value;
+      const genderFilter = document.getElementById('match-filter-gender').value;
+      const ageFilter = document.getElementById('match-filter-age').value;
+      const religionFilter = document.getElementById('match-filter-religion').value;
+      const cityQuery = document.getElementById('match-filter-city').value.trim().toLowerCase();
+      const profQuery = document.getElementById('match-filter-prof').value.trim().toLowerCase();
+
+      const targetGender = genderFilter === 'Auto' ? (userGender === 'Female' ? 'Male' : 'Female') : genderFilter;
+
+      const matched = CANDIDATE_PROFILES
+        .filter(p => p.gender === targetGender)
+        .filter(p => {
+          if (ageFilter === '24-28') return p.age >= 24 && p.age <= 28;
+          if (ageFilter === '28-32') return p.age >= 28 && p.age <= 32;
+          if (ageFilter === '32+') return p.age >= 32;
+          return true;
+        })
+        .filter(p => religionFilter === 'All' || p.religion === religionFilter)
+        .filter(p => !cityQuery || p.city.toLowerCase().includes(cityQuery))
+        .filter(p => !profQuery || p.profession.toLowerCase().includes(profQuery) || p.education.toLowerCase().includes(profQuery))
+        .map(p => ({ ...p, score: computeCompatibility(p) }))
+        .sort((a, b) => b.score - a.score);
+
+      document.getElementById('match-badge').textContent = matched.length;
+      const grid = document.getElementById('matches-grid');
+
+      if (matched.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-stone-200">
+            <i class="fa-solid fa-heart-crack text-3xl text-stone-300 mb-2"></i>
+            <h3 class="font-bold text-stone-700">No Exact Matches for Current Filter</h3>
+            <p class="text-xs text-stone-500 mt-1">Try broadening the City, Profession, or Gender filter above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = matched.map(p => {
+        const isConnected = sentInterests.has(p.id);
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-stone-200 hover:border-royalGold-500 transition flex flex-col justify-between">
+            <div>
+              <!-- Top Photo & Compatibility Badge -->
+              <div class="relative h-52 bg-stone-100">
+                <img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/8a1222/f5b041?text=${encodeURIComponent(p.name)}'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                
+                <div class="absolute top-3 left-3 bg-emerald-600/95 text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow flex items-center gap-1">
+                  <i class="fa-solid fa-circle-check"></i> ${p.score}% Match
+                </div>
+                <div class="absolute top-3 right-3 bg-black/50 backdrop-blur-xs text-amber-200 px-2 py-0.5 rounded-lg text-[10px] font-semibold border border-white/20">
+                  ID: ${p.id}
+                </div>
+
+                <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+                  <h3 class="font-serif text-lg font-bold leading-tight">${p.name}, ${p.age}</h3>
+                  <p class="text-xs text-amber-200/95">${p.height} • ${p.religion} (${p.community}) • ${p.city}</p>
+                </div>
+              </div>
+
+              <!-- Profile Details -->
+              <div class="p-4 space-y-2 text-xs text-stone-600">
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-briefcase text-crimson-700 mt-0.5"></i>
+                  <span class="font-semibold text-stone-800">${p.profession}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-graduation-cap text-crimson-700 mt-0.5"></i>
+                  <span>${p.education} • <strong class="text-emerald-700">${p.income}</strong></span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-star-and-crescent text-crimson-700 mt-0.5"></i>
+                  <span>${p.manglik} • ${p.diet}</span>
+                </div>
+                <p class="text-[11px] text-stone-500 italic pt-1 line-clamp-2">"${p.about}"</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="px-4 pb-4 pt-2 flex items-center gap-2">
+              <button onclick="openProfileModal('${p.id}')" class="flex-1 py-2.5 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-file-lines mr-1"></i> View Biodata
+              </button>
+              <button onclick="toggleInterest('${p.id}', '${p.name}')" class="flex-1 py-2.5 rounded-xl text-xs font-bold shadow transition cursor-pointer ${isConnected ? 'bg-emerald-600 text-white' : 'bg-gradient-to-r from-crimson-700 to-crimson-800 hover:from-crimson-800 hover:to-crimson-900 text-white'}">
+                <i class="fa-solid ${isConnected ? 'fa-check' : 'fa-heart'} mr-1"></i>
+                ${isConnected ? 'Interest Sent' : 'Connect Now'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleInterest(id, name) {
+      if (sentInterests.has(id)) {
+        sentInterests.delete(id);
+        showToast(`Withdrew interest for ${name}`);
+      } else {
+        sentInterests.add(id);
+        showToast(`✨ Connect Interest & Your Biodata sent to ${name}!`);
+      }
+      document.getElementById('sent-interest-count').textContent = sentInterests.size;
+      renderMatches();
+    }
+
+    function openProfileModal(id) {
+      const p = CANDIDATE_PROFILES.find(item => item.id === id);
+      if (!p) return;
+      const score = computeCompatibility(p);
+      const isConnected = sentInterests.has(p.id);
+
+      document.getElementById('profile-modal-body').innerHTML = `
+        <div class="flex items-center gap-4">
+          <img src="${p.photo}" alt="${p.name}" class="w-20 h-20 rounded-2xl object-cover border-2 border-royalGold-500" />
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">${score}% Horoscope & Profile Match</span>
+            <h4 class="font-serif text-xl font-bold text-crimson-900">${p.name}, ${p.age} Yrs</h4>
+            <p class="text-xs text-stone-500">${p.height} • ${p.religion} (${p.community}) • ${p.city}</p>
+          </div>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs space-y-2">
+          <div><span class="text-stone-500">Education:</span> <strong>${p.education}</strong></div>
+          <div><span class="text-stone-500">Profession:</span> <strong>${p.profession} (${p.income})</strong></div>
+          <div><span class="text-stone-500">Family:</span> <strong>${p.family}</strong></div>
+          <div><span class="text-stone-500">Horoscope & Diet:</span> <strong>${p.manglik} • ${p.diet}</strong></div>
+        </div>
+        <p class="text-xs text-stone-600 italic">"${p.about}"</p>
+        <div class="flex gap-2 pt-2">
+          <button onclick="closeProfileModal()" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 cursor-pointer">Close</button>
+          <button onclick="toggleInterest('${p.id}', '${p.name}'); closeProfileModal();" class="flex-1 py-2.5 rounded-xl bg-crimson-800 text-white text-xs font-bold shadow cursor-pointer">
+            ${isConnected ? '✓ Interest Already Sent' : '♥ Send Biodata & Connect'}
+          </button>
+        </div>
+      `;
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    // 8. CUSTOM TOAST MESSAGE BOX
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-stone-900 text-white border border-royalGold-500/60 px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2 animate-fade-up';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-royalGold-400"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBiodata();
+      renderQuickThemeStrip();
+      renderFeaturedThemesGrid();
+      filterThemes(1);
+      renderMatches();
+    });
+  </script>
+</body>
+</html>
