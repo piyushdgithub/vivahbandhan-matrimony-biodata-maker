@@ -1,0 +1,35 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Sample / Exported Personal Biodata Files (Privacy Protection)
+*biodata*.pdf
+*biodata*.png
+*biodata*.jpg
+*biodata*.jpeg
+sample-data.*
+test-data.*
+
+# IDE & Editor Folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Junk Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
